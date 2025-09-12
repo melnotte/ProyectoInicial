@@ -4,7 +4,7 @@ Code along con ONE + Alura de la formación de "Lógica de programación: explor
 
 ```mermaid
 graph TD
-    subgraph aiven_io ["Aiven.io<br>Proveedor de DBaaS<br>en la Nube<br>"]
+    subgraph aiven_io ["Aiven.io Proveedor de DBaaS en la Nube"]
         A1["1. Crear un Servicio<br>de MySQL"] --> A2{"2. Obtener Credenciales<br>de Conexión"};
     end
 
