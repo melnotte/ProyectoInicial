@@ -3,10 +3,12 @@ Code along con ONE + Alura de la formación de "Lógica de programación: explor
 
 
 ```mermaid
-graph LR
+graph TD
     subgraph aiven_io ["Aiven.io (Proveedor de DBaaS en la Nube)"]
         A1[1. Crear un Servicio de MySQL] --> A2{2. Obtener Credenciales de Conexión};
     end
+
+    A2 -- Host, Puerto, Usuario, Contraseña --> B2;
 
     subgraph dbeaver ["DBeaver (Cliente/Interfaz Gráfica Local)"]
         B1[3. Iniciar Asistente de Nueva Conexión] --> B2[4. Ingresar Credenciales de Aiven];
@@ -14,8 +16,7 @@ graph LR
         B3 --> B4[/6. Administrar la Base de Datos Remota con SQL/];
     end
 
-    A2 -- Host, Puerto, Usuario, Contraseña --> B2;
-
     style aiven_io fill:#FF7F00,stroke:#333,stroke-width:2px,color:#fff
     style dbeaver fill:#3A6594,stroke:#333,stroke-width:2px,color:#fff
+
 ```
