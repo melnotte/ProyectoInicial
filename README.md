@@ -1,2 +1,21 @@
 # ProyectoInicial
 Code along con ONE + Alura de la formación de "Lógica de programación: explorar funciones y listas".
+
+
+```mermaid
+graph TD
+    subgraph aiven_io ["Aiven.io (Proveedor de DBaaS en la Nube)"]
+        A1[1. Crear un Servicio de MySQL] --> A2{2. Obtener Credenciales de Conexión};
+        A2 -- Host, Puerto, Usuario, Contraseña --> B2;
+    end
+
+    subgraph dbeaver ["DBeaver (Cliente/Interfaz Gráfica Local)"]
+        B1[3. Iniciar Asistente de Nueva Conexión] --> B2[4. Ingresar Credenciales de Aiven];
+        B2 --> B3(5. Probar y Establecer Conexión Segura);
+        B3 --> B4[/6. Administrar la Base de Datos Remota con SQL/];
+    end
+
+    style aiven_io fill:#FF7F00,stroke:#333,stroke-width:2px,color:#fff
+    style dbeaver fill:#3A6594,stroke:#333,stroke-width:2px,color:#fff
+
+```
