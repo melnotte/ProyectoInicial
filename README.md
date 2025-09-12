@@ -5,15 +5,15 @@ Code along con ONE + Alura de la formación de "Lógica de programación: explor
 ```mermaid
 graph TD
     subgraph aiven_io ["Aiven.io<br>(Proveedor de DBaaS en la Nube)"]
-        A1[1. Crear un Servicio de MySQL] --> A2{2. Obtener Credenciales de Conexión};
+        A1["1. Crear un Servicio<br>de MySQL"] --> A2{"2. Obtener Credenciales<br>de Conexión"};
     end
 
-    A2 -- Host, Puerto, Usuario, Contraseña --> B2;
+    A2 -- "Host, Puerto, Usuario,<br>Contraseña" --> B2;
 
     subgraph dbeaver ["DBeaver<br>(Cliente/Interfaz Gráfica Local)"]
-        B1[3. Iniciar Asistente de Nueva Conexión] --> B2[4. Ingresar Credenciales de Aiven];
-        B2 --> B3(5. Probar y Establecer Conexión Segura);
-        B3 --> B4[/6. Administrar la Base de Datos Remota con SQL/];
+        B1["3. Iniciar Asistente de<br>Nueva Conexión"] --> B2["4. Ingresar Credenciales<br>de Aiven"];
+        B2 --> B3("5. Probar y Establecer<br>Conexión Segura");
+        B3 --> B4[/6. Administrar la Base de<br>Datos Remota con SQL/];
     end
 
     style aiven_io fill:#FF7F00,stroke:#333,stroke-width:2px,color:#fff
