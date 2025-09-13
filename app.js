@@ -1,12 +1,13 @@
-///*//variables
-let numeroMaximoPosible = 100;
-let numeroScreto = Math.floor(Math.random()*numeroMaximoPosible)+1;
+let numeroSecreto = 0;
 let numeroUsuario = 0;
-let intentos = 1;
-//let palabraVeces = 'vez';
+let intentos = 0;
+let listaNumerosSorteados = [];
+let numeroMaximoPosible = 10;
 let maximosIntentos = 3;
-let titulo = document.querySelector('h1');
-titulo.innerHTML = 'Juego del número secreto';
+
+
+condicionesIniciales();
+
 
 //console.log(numeroScreto);
 
@@ -36,6 +37,79 @@ while(numeroUsuario != numeroScreto)
     }
 
 }
+
+function asignarTextoElemento(elemento, texto){
+    let elementoHTML = document.querySelector(elemento);
+    elementoHTML.innerHTML = texto;
+    return;
+}
+
+function verificarIntento(){    
+    //let numeroDeUsuario = document.querySelector('input');
+    let numeroDeUsuario = parseInt(document.getElementById('valorUsuario').value);
+
+    console.log(intentos);
+    if (numeroDeUsuario === numeroSecreto) {
+        asignarTextoElemento('p', `¡Felicidades, acertaste en ${intentos} ${(intentos === 1) ? 'intento' : 'intentos'}!`);
+        document.getElementById('reiniciar').removeAttribute('disabled');
+    }   
+    else{
+        if (numeroDeUsuario > numeroSecreto) {
+            asignarTextoElemento('p', 'El número es menor');
+        } else {
+            asignarTextoElemento('p', 'El número es mayor');
+        }
+        intentos++;
+        limpiarCaja();
+    }
+    return;
+}
+
+function limpiarCaja(){
+    document.querySelector('#valorUsuario').value = '';
+}
+
+function asignarNumeroSecreto(){
+    let numeroGenerado = Math.floor(Math.random()*numeroMaximoPosible)+1;
+
+    console.log(numeroGenerado);
+    console.log(listaNumerosSorteados);
+
+    if (listaNumerosSorteados.length == numeroMaximoPosible) {
+        asignarTextoElemento('p', 'Se han sorteado todos los números posibles');
+    }
+    else {
+        if (listaNumerosSorteados.includes(numeroGenerado)) {
+            return asignarNumeroSecreto();
+        } else {
+            listaNumerosSorteados.push(numeroGenerado);
+            return numeroGenerado;  
+        }
+    }
+}
+
+
+
+function condicionesIniciales(){
+    asignarTextoElemento('h1', 'Juego del número secreto');
+    asignarTextoElemento('p', `Ingresa un número entre 1 y ${numeroMaximoPosible}`);
+    //Asignar nuevo número secreto
+    numeroSecreto = asignarNumeroSecreto();
+    //Reiniciar intentos
+    intentos = 1;
+}
+
+function reiniciarJuego(){
+    //Limpiar caja
+    limpiarCaja();
+    //Condiciones
+    condicionesIniciales();
+    //Deshabilitar botón de nuevo juego
+    document.querySelector('#reiniciar').setAttribute('disabled', 'true');
+}
+
+
+
 
 /*DESAFÍOS
 
